@@ -80,6 +80,7 @@ def main():
     (out/'index.html').write_text(text); (out/'data').mkdir(exist_ok=True)
     (out/'data/articles.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
     if (ROOT/'assets').exists(): shutil.copytree(ROOT/'assets',out/'assets',dirs_exist_ok=True)
+    if (ROOT/'projects').exists(): shutil.copytree(ROOT/'projects',out/'projects',dirs_exist_ok=True)
     (out/'.nojekyll').touch()
     print('Static site generated:',out)
 if __name__=='__main__': main()
