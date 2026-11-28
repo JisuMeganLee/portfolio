@@ -27,6 +27,13 @@ def main():
         src=path.read_text(encoding='utf-8')
         if 'id="design-extension"' in block:
             raise ValueError(f'Design extension found in replacement data: {slug}')
+        # Refresh existing blocks in place so the case study reading order is preserved.
+        if src.count(START)==src.count(END)==src.count(TOC_START)==src.count(TOC_END)==1:
+            src=re.sub(re.escape(START)+r'.*?'+re.escape(END),lambda _: START+block+END,src,flags=re.S)
+            links=TOC_START+'<a href="#architecture">System Architecture</a>'+TOC_END
+            src=re.sub(re.escape(TOC_START)+r'.*?'+re.escape(TOC_END),lambda _: links,src,flags=re.S)
+            changes[path]=src
+            continue
         src=strip_block(src,START,END)
         src=strip_block(src,TOC_START,TOC_END)
         toc=re.search(r'(<aside\b[^>]*class="toc"[^>]*>)(.*?)(</aside>)',src,re.S)
@@ -41,7 +48,7 @@ def main():
         src=src[:nav.start()]+START+block+END+src[nav.start():]
         changes[path]=src
     for path,src in changes.items():path.write_text(src,encoding='utf-8')
-    print('Architecture V3.4.1: design extensions removed from all 4 case studies.')
+    print('Architecture refreshed for all 4 case studies.')
     print('Review git diff before committing. Home, Contact, Resume and journal build are unchanged.')
 if __name__=='__main__':
     try:main()
