@@ -99,6 +99,28 @@
 @media(max-width:850px){.hero{grid-template-columns:minmax(0,1fr);gap:34px;padding:52px 0 48px}.hero .motion-visual{max-width:500px;width:100%;border-radius:24px}.hero h1{font-size:clamp(44px,8vw,66px)}}
 @media(max-width:600px){.hero{padding:38px 0 40px;gap:25px}.hero h1{font-size:clamp(37px,10.5vw,50px);margin:13px 0 18px}.hero .hero-name{margin-top:15px}.hero .lead{font-size:15px;line-height:1.75}.hero .actions{gap:8px;margin-top:23px}.hero .btn{font-size:13px;padding:9px 13px}.hero .hero-secondary{gap:16px;margin-top:11px}.hero .motion-visual{border-radius:20px}.motion-footer{right:12px;bottom:12px}}
 @media(prefers-reduced-motion:reduce){.hero .motion-visual *{transition:none!important}}
+/* Toolkit — applied engineering capabilities */
+.toolkit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.toolkit-card{display:flex;flex-direction:column;min-width:0;padding:24px 24px 20px;background:var(--white);border:1px solid var(--line);border-radius:16px;transition:border-color .18s,box-shadow .18s}
+.toolkit-card:hover,.toolkit-card:focus-within{border-color:#d6a48b;box-shadow:0 10px 28px -24px #9a512b70}
+.toolkit-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
+.toolkit-icon{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;border:1px solid #efcfb9;background:var(--tint);border-radius:10px;color:var(--accent-text)}
+.toolkit-icon svg{width:21px;height:21px;display:block}
+.toolkit-index{font-size:9px;font-weight:750;letter-spacing:.075em;color:var(--muted);text-align:right}
+.toolkit-card h3{font-size:clamp(19px,2vw,24px);line-height:1.25;letter-spacing:-.04em;margin:0 0 10px}
+.toolkit-description{font-size:13px;line-height:1.7;color:var(--muted);word-break:keep-all;margin:0 0 18px;min-height:4.8em}
+.toolkit-tags{display:flex;align-content:flex-start;align-items:flex-start;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+.toolkit-tags span{padding:4px 8px;background:var(--paper);border:1px solid var(--line);border-radius:5px;color:var(--ink);font-size:11px;font-weight:650;line-height:1.5;overflow-wrap:anywhere;max-width:100%}
+.toolkit-practice{font-size:12px;color:var(--muted);line-height:1.7;word-break:keep-all;margin:0 0 20px}
+.toolkit-evidence{margin-top:auto;padding-top:15px;border-top:1px solid var(--line)}
+.toolkit-link-label{display:block;font-size:9px;letter-spacing:.12em;font-weight:800;color:var(--muted);margin-bottom:6px}
+.toolkit-evidence>div{display:flex;flex-wrap:wrap;gap:3px 12px}
+.toolkit-evidence a{display:inline-block;color:var(--accent-text);font-size:11px;font-weight:750;line-height:1.5;padding:4px 0}
+.toolkit-evidence a:hover{text-decoration:underline}
+@media(max-width:900px){.toolkit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolkit-description{min-height:0}}
+@media(max-width:600px){.toolkit-grid{grid-template-columns:minmax(0,1fr);gap:10px}.toolkit-card{padding:20px}.toolkit-card-top{margin-bottom:15px}.toolkit-description{margin-bottom:14px}.toolkit-evidence a{padding:6px 0;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.toolkit-card{transition:none}}
+
 </style></head>
 <body><a class="skip" href="#main">본문 바로가기</a><header><div class="nav"><a class="brand" href="#home">JISU<span>.LEE</span></a><button class="menu" aria-expanded="false" aria-controls="navlinks">메뉴</button><nav id="navlinks" aria-label="주 메뉴"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#toolkit">Toolkit</a><a href="#lab">Lab & Writing</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
 <main id="main"><div class="wrap"><div class="hero" id="home">
@@ -129,7 +151,53 @@
 <article class="project" id="support-chatbot"><div class="project-top"><div class="project-body"><div class="kicker">APPLIED AI · 2025.05–2026.03 <span class="state">출시·운영 경험</span></div><h3>정책 기반 AI 고객지원 챗봇</h3><p>정형 질문부터 정책 문서 검색, 생성형 응답, 상담원 연결까지 단계별로 처리하는 고객지원 시스템입니다.</p><div class="contrib"><b>기여</b>5단계 응답 구조, 8종 문서 파싱, 한국어 검색, 서비스 연동 및 운영 모니터링</div><div class="tags"><span class="tag">Ko-SRoBERTa</span><span class="tag">RAG</span><span class="tag">Docker</span><span class="tag">SLO</span></div></div><div class="project-art"><div class="art-label">RESPONSE ROUTING</div><div class="stages"><div class="stage"><span>01</span> Rule-based Response</div><div class="stage"><span>02</span> Scenario-based Response</div><div class="stage"><span>03</span> Lightweight RAG</div><div class="stage"><span>04</span> LLM Generation</div><div class="stage"><span>05</span> Human Escalation</div></div><div class="art-caption">앞 단계에서 해결된 질문은 LLM 호출 생략</div></div></div><a class="case-link-row" href="projects/support-chatbot.html"><span>View Case Study</span><span aria-hidden="true">↗</span></a></article>
 <article class="project" id="crumb"><div class="project-top"><div class="project-body"><div class="kicker">PERSONAL PROJECT · 2026.11–현재 <span class="state">출시 전 검증</span></div><h3>Crumb — AI 데이터 구조화<br>및 검수 서비스</h3><p>흩어진 디저트 팝업 정보를 정규화하고 원문 검수와 승인 절차를 거친 데이터만 앱에 공개하는 서비스입니다.</p><div class="contrib"><b>기여</b>데이터 추출·검증, 관리자 승인, API, DB, iOS 앱 개발·배포</div><div class="tags"><span class="tag">LLM Extraction</span><span class="tag">Human-in-the-Loop</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span></div></div><div class="project-art light"><div class="art-label">HUMAN-IN-THE-LOOP / CONCEPT</div><div class="flow"><div class="node">Unstructured Sources</div><div class="arrow">↓</div><div class="node">LLM Extraction · Rule Validation</div><div class="arrow">↓</div><div class="node accent">Admin Review & Approval</div><div class="arrow">↓</div><div class="node">Approved Data → API → iOS</div></div><div class="art-caption">승인 전 정보의 공개를 차단하는 구조</div></div></div><a class="case-link-row" href="projects/crumb.html"><span>View Case Study</span><span aria-hidden="true">↗</span></a></article></section>
 <section id="experience"><div class="section-head"><div><div class="eyebrow">02 / EXPERIENCE</div><h2>산업과 기술을 연결한 경험.</h2></div><p>고객의 요구사항과 실제 시스템의 제약을 이해하며 AI를 구현해왔습니다.</p></div><div class="timeline"><article class="job"><time>2026.04 — 현재</time><div><h3>㈜데이터디자인엔지니어링</h3><b>AI Engineer · 주임연구원 / Junior PM</b><p>룩셈부르크 철도청 AI 도입 프로젝트의 요구사항 조율, 기술 타당성 연구 및 데이터 관련 업무. 인보이스 문서 인식 파이프라인 개선. 노화 예측 AI 모델 구축을 위한 전사체·후성유전체 데이터 수집.</p></div></article><article class="job"><time>2025.05 — 2026.03.28</time><div><h3>㈜예진</h3><b>Data Scientist · 선임연구원</b><p>zeliai.com의 법률 AI Agent와 정책 기반 고객지원 챗봇 기획·개발 및 서비스 운영.</p></div></article></div></section>
-<section id="toolkit"><div class="section-head"><div><div class="eyebrow">03 / TOOLKIT</div><h2>문제에 맞게 선택하는 기술.</h2></div><p>실무 프로젝트에서 사용한 기술과 적용 맥락을 기준으로 분류했습니다.</p></div><div class="skills"><div class="skill"><h3>Agent & Retrieval</h3><div class="tags"><span class="tag">RAG</span><span class="tag">BGE-M3</span><span class="tag">FAISS</span><span class="tag">BM25</span><span class="tag">Cross-Encoder</span></div><p>도메인 특화 검색, 질의 분기, 관련성 검증</p></div><div class="skill"><h3>Document & Data</h3><div class="tags"><span class="tag">RapidOCR</span><span class="tag">VLM</span><span class="tag">DataFrame</span><span class="tag">JSONL</span><span class="tag">PostgreSQL</span></div><p>비정형 문서 처리, 데이터 구조화, 출력 검증</p></div><div class="skill"><h3>Backend & Systems</h3><div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SSE</span><span class="tag">Node.js</span><span class="tag">Docker</span></div><p>서비스 API, 스트리밍, 문서 생성 기능 통합</p></div><div class="skill"><h3>Evaluation</h3><div class="tags"><span class="tag">Benchmarking</span><span class="tag">PASS/FAIL</span><span class="tag">Latency</span></div><p>평가 기준 설계, 비교 실험, 최종 출력 검증</p></div><div class="skill"><h3>Reliability</h3><div class="tags"><span class="tag">Fallback</span><span class="tag">SLO</span><span class="tag">Human Review</span></div><p>오류 대응, 관련성 검증, 승인 워크플로우</p></div><div class="skill"><h3>Product Integration</h3><div class="tags"><span class="tag">Ktor</span><span class="tag">React</span><span class="tag">iOS</span></div><p>기존 시스템과 AI 기능을 연결한 프로젝트 경험</p></div></div></section>
+<section id="toolkit" aria-labelledby="toolkit-title">
+  <div class="section-head"><div><div class="eyebrow">03 / TOOLKIT</div><h2 id="toolkit-title">Engineering toolkit.</h2></div><p>AI 모델부터 데이터, 평가, 서비스 운영까지. 문제에 맞게 기술을 선택하고 실제 시스템에 적용합니다.</p></div>
+  <div class="toolkit-grid">
+    <article class="toolkit-card">
+      <div class="toolkit-card-top"><span class="toolkit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='3'/><circle cx='5' cy='5' r='2'/><circle cx='19' cy='5' r='2'/><circle cx='5' cy='19' r='2'/><circle cx='19' cy='19' r='2'/><path d='m7 7 3 3m4 4 3 3m0-10-3 3m-4 4-3 3'/></svg></span><span class="toolkit-index">01 / AGENTIC SYSTEMS</span></div>
+      <h3>AI Agents &amp; Retrieval</h3><p class="toolkit-description">질의 의도를 파악하고 검색과 생성 경로를 구성하여 도메인 특화 AI 응답을 구현합니다.</p>
+      <div class="toolkit-tags" aria-label="관련 기술 및 방법"><span>Hybrid RAG</span><span>BGE-M3</span><span>FAISS</span><span>BM25</span><span>Cross-Encoder</span><span>Ko-SRoBERTa</span></div>
+      <div class="toolkit-practice">질의 재구성 · 의도 기반 라우팅 · 근거 선별</div>
+      <div class="toolkit-evidence"><span class="toolkit-link-label">RELATED WORK</span><div><a href="projects/legal-ai-agent.html">Legal AI Agent <span aria-hidden="true">↗</span></a><a href="projects/support-chatbot.html">AI Support Chatbot <span aria-hidden="true">↗</span></a></div></div>
+    </article>
+    <article class="toolkit-card">
+      <div class="toolkit-card-top"><span class="toolkit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d='M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8'/></svg></span><span class="toolkit-index">02 / DOCUMENT INTELLIGENCE</span></div>
+      <h3>Document AI</h3><p class="toolkit-description">문서의 문자와 레이아웃을 복원하고 기존 업무 시스템이 활용할 수 있는 구조화된 데이터로 변환합니다.</p>
+      <div class="toolkit-tags" aria-label="관련 기술 및 방법"><span>RapidOCR</span><span>OCRmyPDF</span><span>pandas / DataFrame</span><span>PEPPOL / UBL XML</span></div>
+      <div class="toolkit-practice">좌표 기반 표 복원 · 문서 파싱 · 출력 호환성</div>
+      <div class="toolkit-evidence"><span class="toolkit-link-label">RELATED WORK</span><div><a href="projects/invoice-automation.html">Invoice Automation <span aria-hidden="true">↗</span></a></div></div>
+    </article>
+    <article class="toolkit-card">
+      <div class="toolkit-card-top"><span class="toolkit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx='12' cy='5' rx='8' ry='3'/><path d='M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'/></svg></span><span class="toolkit-index">03 / DATA QUALITY</span></div>
+      <h3>AI Data Engineering</h3><p class="toolkit-description">비정형 출처에서 정보를 추출하고 원문 근거, 중복 및 출처 간 불일치를 검증합니다.</p>
+      <div class="toolkit-tags" aria-label="관련 기술 및 방법"><span>Anthropic API</span><span>Structured Extraction</span><span>PostgreSQL</span><span>SQLAlchemy</span></div>
+      <div class="toolkit-practice">Evidence Gate · 중복 병합 · Confidence Scoring</div>
+      <div class="toolkit-evidence"><span class="toolkit-link-label">RELATED WORK</span><div><a href="projects/crumb.html">Crumb <span aria-hidden="true">↗</span></a></div></div>
+    </article>
+    <article class="toolkit-card">
+      <div class="toolkit-card-top"><span class="toolkit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x='3' y='4' width='18' height='16' rx='2'/><path d='m9 9-3 3 3 3m6-6 3 3-3 3m-2-8-2 10'/></svg></span><span class="toolkit-index">04 / SYSTEM INTEGRATION</span></div>
+      <h3>Backend &amp; Product</h3><p class="toolkit-description">AI 기능을 API, 스트리밍 응답, 데이터 저장 및 사용자 인터페이스에 연결합니다.</p>
+      <div class="toolkit-tags" aria-label="관련 기술 및 방법"><span>Python</span><span>FastAPI</span><span>SSE</span><span>Node.js</span><span>Ktor</span><span>React</span><span>iOS</span></div>
+      <div class="toolkit-practice">서비스 API · 실시간 응답 · 제품 통합</div>
+      <div class="toolkit-evidence"><span class="toolkit-link-label">RELATED WORK</span><div><a href="projects/legal-ai-agent.html">Legal AI Agent <span aria-hidden="true">↗</span></a><a href="projects/support-chatbot.html">AI Support Chatbot <span aria-hidden="true">↗</span></a><a href="projects/crumb.html">Crumb <span aria-hidden="true">↗</span></a></div></div>
+    </article>
+    <article class="toolkit-card">
+      <div class="toolkit-card-top"><span class="toolkit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d='M4 3v17h17M8 16v-4m5 4V8m5 8V5'/></svg></span><span class="toolkit-index">05 / EXPERIMENTATION</span></div>
+      <h3>Model Evaluation</h3><p class="toolkit-description">최종 업무 출력에 맞는 평가 기준을 설정하고 모델 후보의 정확성, 처리시간 및 자원 사용량을 비교합니다.</p>
+      <div class="toolkit-tags" aria-label="관련 기술 및 방법"><span>OCR / VLM Benchmark</span><span>Output Validation</span><span>Latency</span><span>Peak RAM</span><span>Parameter Tuning</span></div>
+      <div class="toolkit-practice">비교 실험 · 실패 분석 · 기술 선정</div>
+      <div class="toolkit-evidence"><span class="toolkit-link-label">RELATED WORK</span><div><a href="projects/invoice-automation.html">Invoice Automation <span aria-hidden="true">↗</span></a></div></div>
+    </article>
+    <article class="toolkit-card">
+      <div class="toolkit-card-top"><span class="toolkit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d='m12 3 8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6zM8 12l3 3 5-6'/></svg></span><span class="toolkit-index">06 / RELIABLE SYSTEMS</span></div>
+      <h3>Reliability &amp; Operations</h3><p class="toolkit-description">응답 품질 검증, 폴백, 관리자 검수와 테스트를 통해 AI 시스템의 실패에 대응합니다.</p>
+      <div class="toolkit-tags" aria-label="관련 기술 및 방법"><span>Fallback</span><span>Human-in-the-Loop</span><span>Docker</span><span>SLO Monitoring</span><span>pytest</span><span>GitHub Actions</span></div>
+      <div class="toolkit-practice">품질 평가 · 접근 제어 · 운영 모니터링 · CI</div>
+      <div class="toolkit-evidence"><span class="toolkit-link-label">RELATED WORK</span><div><a href="projects/legal-ai-agent.html">Legal AI Agent <span aria-hidden="true">↗</span></a><a href="projects/support-chatbot.html">AI Support Chatbot <span aria-hidden="true">↗</span></a><a href="projects/crumb.html">Crumb <span aria-hidden="true">↗</span></a></div></div>
+    </article>
+  </div>
+</section>
 <section id="lab"><div class="section-head"><div><div class="eyebrow">04 / LAB &amp; WRITING</div><h2>Beyond the code.</h2></div><p>AI 시스템 설계, 기술 실험, 산업 인사이트와 연구 기록을 통해 엔지니어링의 판단 과정을 공유합니다.</p></div>
 <div class="journal-head"><h3>Engineering Journal</h3><a class="journal-link" href="https://medium.com/@meganlee91" target="_blank" rel="noopener noreferrer">All articles on Medium ↗</a></div>
 <div class="journal-grid" id="journal-articles">
