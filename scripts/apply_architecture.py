@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add V3.4 sections without replacing existing portfolio pages."""
+"""Keep only documented implementation architecture; remove V3.4 design extensions."""
 from pathlib import Path
 import json,re,sys
 ROOT=Path(__file__).resolve().parents[1]
@@ -25,6 +25,8 @@ def main():
     for slug,block in blocks.items():
         path=ROOT/'projects'/f'{slug}.html'
         src=path.read_text(encoding='utf-8')
+        if 'id="design-extension"' in block:
+            raise ValueError(f'Design extension found in replacement data: {slug}')
         src=strip_block(src,START,END)
         src=strip_block(src,TOC_START,TOC_END)
         toc=re.search(r'(<aside\b[^>]*class="toc"[^>]*>)(.*?)(</aside>)',src,re.S)
@@ -33,13 +35,13 @@ def main():
             raise ValueError(f'Unexpected page structure: {path.name}')
         if re.search(r'id="(?:architecture|design-extension)"',src):
             raise ValueError(f'Architecture ID already exists outside patch: {path.name}')
-        links=TOC_START+'<a href="#architecture">System Architecture</a><a href="#design-extension">Design Extension</a>'+TOC_END
+        links=TOC_START+'<a href="#architecture">System Architecture</a>'+TOC_END
         src=src[:toc.end(2)]+links+src[toc.end(2):]
         nav=re.search(r'<nav\b[^>]*class="project-nav"',src)
         src=src[:nav.start()]+START+block+END+src[nav.start():]
         changes[path]=src
     for path,src in changes.items():path.write_text(src,encoding='utf-8')
-    print('Architecture V3.4: 4 case studies and shared CSS updated.')
+    print('Architecture V3.4.1: design extensions removed from all 4 case studies.')
     print('Review git diff before committing. Home, Contact, Resume and journal build are unchanged.')
 if __name__=='__main__':
     try:main()
