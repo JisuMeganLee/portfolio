@@ -1,0 +1,14 @@
+/* Shared language control */
+.lang-switch{display:inline-flex;align-items:center;gap:2px;flex-shrink:0;padding:3px;border:1px solid var(--line,#deddd8);border-radius:8px;background:transparent}
+.lang-switch[hidden]{display:none}
+.lang-switch button{font:700 11px/1.2 Inter,-apple-system,BlinkMacSystemFont,sans-serif;color:var(--muted,#62615d);background:transparent;border:0;border-radius:5px;padding:7px 9px;cursor:pointer;min-height:32px}
+.lang-switch button[aria-pressed="true"]{color:#fff;background:#b53b00}
+.lang-switch button:focus-visible{outline:2px solid #fa5400;outline-offset:2px}
+html[lang="en"] .hero-name [lang="en"]{display:none}
+html[lang="en"] .hero h1,html[lang="en"] .section-head h2,html[lang="en"] .project h3,html[lang="en"] .case-section h2{overflow-wrap:break-word;word-break:normal}
+html[lang="en"] .hero .lead,html[lang="en"] .toolkit-description,html[lang="en"] .case-section p{word-break:normal;overflow-wrap:break-word}
+header .nav{gap:14px}
+header .nav>nav{margin-left:auto}
+@media(min-width:601px) and (max-width:940px){header .nav>nav{gap:14px}}
+@media(max-width:760px){header .nav:has(.menu){flex-wrap:wrap;gap:8px}header .nav:has(.menu) .brand{margin-right:auto}header .nav:has(.menu) .menu{display:block;order:2}header .nav:has(.menu) .lang-switch{order:1}header .nav:has(.menu)>nav{display:none;order:3;width:100%;margin:0;flex-direction:column;gap:12px;padding:9px 0}header .nav:has(.menu)>nav.open{display:flex}}
+@media(max-width:600px){header .nav:not(:has(.menu)){flex-wrap:wrap;gap:8px;padding-block:10px}header .nav:not(:has(.menu)) .brand{margin-right:auto}header .nav:not(:has(.menu)) .lang-switch{order:1}header .nav:not(:has(.menu))>nav{order:2;width:100%;margin:0;gap:16px;flex-wrap:wrap}html[lang="en"] .hero h1{font-size:clamp(32px,8.9vw,50px)}}
