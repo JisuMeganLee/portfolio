@@ -251,7 +251,10 @@ const dictionary={
   "저는 새로운 것을 알아가는 과정과 어제보다 조금 더 나아지는 것을 중요하게 생각합니다.": "I value the process of discovering new things and becoming a little better than I was yesterday.",
   "회계학에서 AI로 분야를 확장한 것도 새로운 분야를 탐구하고 가능성을 넓혀가는 과정이었습니다. 익숙한 분야에 머무르기보다 다양한 관점에서 세상을 이해하고 싶습니다.": "Expanding my focus from accounting to AI was part of exploring new fields and broadening my possibilities. Rather than staying within familiar territory, I want to understand the world from different perspectives.",
   "기술 자체뿐 아니라 기술이 사람들의 삶과 사회를 어떻게 변화시키는지에도 관심이 많습니다. 특히 AI와 정보에 대한 접근성이 확대되어 더 많은 사람이 새로운 기회를 얻을 수 있는 미래에 관심을 가지고 있습니다.": "Beyond technology itself, I am interested in how it shapes people's lives and society. I am especially interested in a future where greater access to AI and information opens up new opportunities for more people.",
-  "제가 배우고 경험한 것을 기록하고 공유하며, 혼자만의 성장이 아닌 주변과 함께 성장하는 사람이 되고 싶습니다.": "By documenting and sharing what I learn and experience, I hope to grow not only as an individual but also alongside the people around me."
+  "제가 배우고 경험한 것을 기록하고 공유하며, 혼자만의 성장이 아닌 주변과 함께 성장하는 사람이 되고 싶습니다.": "By documenting and sharing what I learn and experience, I hope to grow not only as an individual but also alongside the people around me.",
+  "법령·판례 검색과 근거 기반 답변, DOCX 문서 초안 생성을 연결한 도메인 특화 AI 서비스입니다. STT 음성 질문과 TTS 답변 음성 재생을 지원합니다.": "A domain-specific AI service integrating statute and case-law retrieval, grounded answers, and DOCX draft generation. It supports voice questions via STT and audio playback of answers via TTS.",
+  "정형 질문부터 정책 문서 검색, 생성형 응답, 상담원 연결까지 단계별로 처리하는 고객지원 시스템입니다. STT 음성 질문과 TTS 답변 음성 재생을 지원합니다.": "A customer support system that handles routine questions, policy retrieval, generative responses, and human escalation in stages. It supports voice questions via STT and audio playback of answers via TTS.",
+  "사용자는 텍스트 입력뿐 아니라 STT(Speech-to-Text)를 통해 음성으로 질문하고, TTS(Text-to-Speech)로 답변을 음성으로 들을 수 있습니다.": "Users can submit questions by voice through speech-to-text (STT), in addition to typing, and listen to answers through text-to-speech (TTS)."
 };
 const key="portfolio-language";
 const root=document.documentElement;
