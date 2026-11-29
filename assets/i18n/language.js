@@ -258,7 +258,12 @@ const dictionary={
   "사용자는 텍스트 입력뿐 아니라 STT(Speech-to-Text)를 통해 음성으로 질문할 수 있습니다. Gemini API의 gemini-2.5-flash-preview-tts 모델을 사용해 답변을 음성으로 변환하고 재생합니다.": "Users can submit questions by voice through speech-to-text (STT) as well as by typing. The Gemini API model gemini-2.5-flash-preview-tts converts answers into audio for playback.",
   "법령·판례 검색과 근거 기반 답변, DOCX 문서 초안 생성을 연결한 도메인 특화 AI 서비스입니다. Gemini API 기반 STT 음성 질문과 TTS 답변 음성 재생을 지원합니다.": "A domain-specific AI service integrating statute and case-law retrieval, grounded answers, and DOCX draft generation. It supports Gemini API-based voice input (STT) and audio playback of answers (TTS).",
   "정형 질문부터 정책 문서 검색, 생성형 응답, 상담원 연결까지 단계별로 처리하는 고객지원 시스템입니다. Gemini API 기반 STT 음성 질문과 TTS 답변 음성 재생을 지원합니다.": "A customer support system that handles routine questions, policy retrieval, generative responses, and human escalation in stages. It supports Gemini API-based voice input (STT) and audio playback of answers (TTS).",
-  "Gemini API의 gemini-2.5-flash 모델을 사용해 음성 질문을 텍스트로 변환(STT)하고, gemini-2.5-flash-preview-tts 모델을 사용해 답변을 음성으로 변환·재생(TTS)합니다. 텍스트와 음성 입력을 모두 지원합니다.": "The Gemini API uses gemini-2.5-flash to transcribe spoken questions (STT) and gemini-2.5-flash-preview-tts to synthesize answers for audio playback (TTS). Both text and voice input are supported."
+  "Gemini API의 gemini-2.5-flash 모델을 사용해 음성 질문을 텍스트로 변환(STT)하고, gemini-2.5-flash-preview-tts 모델을 사용해 답변을 음성으로 변환·재생(TTS)합니다. 텍스트와 음성 입력을 모두 지원합니다.": "The Gemini API uses gemini-2.5-flash to transcribe spoken questions (STT) and gemini-2.5-flash-preview-tts to synthesize answers for audio playback (TTS). Both text and voice input are supported.",
+  "텍스트 질문": "Text query",
+  "질의 처리 및 답변 생성": "Query processing and answer generation",
+  "텍스트 답변": "Text answer",
+  "텍스트·음성 입출력을 지원하는 서비스의 개념적 처리 흐름입니다.": "Conceptual flow of the service supporting text and voice input and output.",
+  "서비스 API · 실시간 응답 · 음성 인터랙션 · 제품 통합": "Service APIs · real-time responses · voice interaction · product integration"
 };
 const key="portfolio-language";
 const root=document.documentElement;
