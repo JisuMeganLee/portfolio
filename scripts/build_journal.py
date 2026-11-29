@@ -58,8 +58,10 @@ def parse_feed(data):
     return valid(rows)
 def render(rows):
     cards=[]
-    for i,a in enumerate(rows[:6]):
-        number=len(rows)-i
+    # Display the most recent six articles in chronological order.
+    visible = rows[:6]
+    first_number = len(rows) - len(visible) + 1
+    for number,a in enumerate(reversed(visible), first_number):
         tags=''.join(f'<span class="tag">{escape(t)}</span>' for t in a['tags'])
         date=a['date'].replace('-','.') or 'Medium'
         cards.append(f'''<article class="journal-card"><div class="journal-cover" aria-hidden="true"><span>ENGINEERING JOURNAL / {number:02d}</span><strong>Build. Experiment. Learn.</strong></div><div class="journal-body"><div class="journal-meta">TECHNICAL WRITING · {escape(date)}</div><h4>{escape(a['title'])}</h4><p>{escape(a['summary'])}</p><div class="tags">{tags}</div><div class="journal-footer"><span>Medium</span><a class="journal-link" href="{escape(a['url'],quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="Read article: {escape(a['title'],quote=True)}">Read article ↗</a></div></div></article>''')
