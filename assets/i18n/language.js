@@ -241,7 +241,12 @@ const dictionary={
   "인보이스 문서 인식 파이프라인 최적화 | AI Engineer Portfolio": "Invoice Document Recognition Pipeline Optimization | AI Engineer Portfolio",
   "법률 AI Agent | AI Engineer Portfolio": "Legal AI Agent | AI Engineer Portfolio",
   "정책 기반 AI 고객지원 챗봇 | AI Engineer Portfolio": "Policy-based AI Support Chatbot | AI Engineer Portfolio",
-  "Crumb — AI 데이터 구조화 및 검수 서비스 | AI Engineer Portfolio": "Crumb — AI Data Structuring & Review System | AI Engineer Portfolio"
+  "Crumb — AI 데이터 구조화 및 검수 서비스 | AI Engineer Portfolio": "Crumb — AI Data Structuring & Review System | AI Engineer Portfolio",
+  "주요 프로젝트": "Selected Projects",
+  "경력": "Professional Experience",
+  "기술 역량": "Technical Skills",
+  "기술 블로그 및 실험": "Lab & Writing",
+  "소개": "About Me"
 };
 const key="portfolio-language";
 const root=document.documentElement;
