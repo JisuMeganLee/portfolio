@@ -246,7 +246,8 @@ const dictionary={
   "경력": "Professional Experience",
   "기술 역량": "Technical Skills",
   "기술 블로그 및 실험": "Lab & Writing",
-  "소개": "About Me"
+  "소개": "About Me",
+  "AI를 탐구하며 발견한 것들, 기술에 대한 생각과 실험의 기록.": "Discoveries from exploring AI, reflections on technology, and notes from experiments."
 };
 const key="portfolio-language";
 const root=document.documentElement;
