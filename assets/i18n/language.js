@@ -254,7 +254,8 @@ const dictionary={
   "제가 배우고 경험한 것을 기록하고 공유하며, 혼자만의 성장이 아닌 주변과 함께 성장하는 사람이 되고 싶습니다.": "By documenting and sharing what I learn and experience, I hope to grow not only as an individual but also alongside the people around me.",
   "법령·판례 검색과 근거 기반 답변, DOCX 문서 초안 생성을 연결한 도메인 특화 AI 서비스입니다. STT 음성 질문과 TTS 답변 음성 재생을 지원합니다.": "A domain-specific AI service integrating statute and case-law retrieval, grounded answers, and DOCX draft generation. It supports voice questions via STT and audio playback of answers via TTS.",
   "정형 질문부터 정책 문서 검색, 생성형 응답, 상담원 연결까지 단계별로 처리하는 고객지원 시스템입니다. STT 음성 질문과 TTS 답변 음성 재생을 지원합니다.": "A customer support system that handles routine questions, policy retrieval, generative responses, and human escalation in stages. It supports voice questions via STT and audio playback of answers via TTS.",
-  "사용자는 텍스트 입력뿐 아니라 STT(Speech-to-Text)를 통해 음성으로 질문하고, TTS(Text-to-Speech)로 답변을 음성으로 들을 수 있습니다.": "Users can submit questions by voice through speech-to-text (STT), in addition to typing, and listen to answers through text-to-speech (TTS)."
+  "사용자는 텍스트 입력뿐 아니라 STT(Speech-to-Text)를 통해 음성으로 질문하고, TTS(Text-to-Speech)로 답변을 음성으로 들을 수 있습니다.": "Users can submit questions by voice through speech-to-text (STT), in addition to typing, and listen to answers through text-to-speech (TTS).",
+  "사용자는 텍스트 입력뿐 아니라 STT(Speech-to-Text)를 통해 음성으로 질문할 수 있습니다. Gemini API의 gemini-2.5-flash-preview-tts 모델을 사용해 답변을 음성으로 변환하고 재생합니다.": "Users can submit questions by voice through speech-to-text (STT) as well as by typing. The Gemini API model gemini-2.5-flash-preview-tts converts answers into audio for playback."
 };
 const key="portfolio-language";
 const root=document.documentElement;
