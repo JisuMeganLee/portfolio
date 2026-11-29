@@ -45,7 +45,7 @@ def valid(rows):
         tags=item.get('tags',[]); tags=tags if isinstance(tags,list) else []
         result.append({'title':title,'url':url,'date':date,'summary':str(item.get('summary','')).strip()[:300],'tags':[str(t)[:50] for t in tags[:4] if t]})
     if not result: raise ValueError('No valid articles')
-    return sorted(result,key=lambda a:a['date'],reverse=True)[:6]
+    return sorted(result,key=lambda a:(a['date'], a['url']),reverse=True)
 def parse_feed(data):
     root=ET.fromstring(data); rows=[]
     for item in root.findall('./channel/item'):
@@ -58,21 +58,27 @@ def parse_feed(data):
     return valid(rows)
 def render(rows):
     cards=[]
-    for i,a in enumerate(rows,1):
+    for i,a in enumerate(rows[:6]):
+        number=len(rows)-i
         tags=''.join(f'<span class="tag">{escape(t)}</span>' for t in a['tags'])
         date=a['date'].replace('-','.') or 'Medium'
-        cards.append(f'''<article class="journal-card"><div class="journal-cover" aria-hidden="true"><span>ENGINEERING JOURNAL / {i:02d}</span><strong>Build. Experiment. Learn.</strong></div><div class="journal-body"><div class="journal-meta">TECHNICAL WRITING · {escape(date)}</div><h4>{escape(a['title'])}</h4><p>{escape(a['summary'])}</p><div class="tags">{tags}</div><div class="journal-footer"><span>Medium</span><a class="journal-link" href="{escape(a['url'],quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="Read article: {escape(a['title'],quote=True)}">Read article ↗</a></div></div></article>''')
+        cards.append(f'''<article class="journal-card"><div class="journal-cover" aria-hidden="true"><span>ENGINEERING JOURNAL / {number:02d}</span><strong>Build. Experiment. Learn.</strong></div><div class="journal-body"><div class="journal-meta">TECHNICAL WRITING · {escape(date)}</div><h4>{escape(a['title'])}</h4><p>{escape(a['summary'])}</p><div class="tags">{tags}</div><div class="journal-footer"><span>Medium</span><a class="journal-link" href="{escape(a['url'],quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="Read article: {escape(a['title'],quote=True)}">Read article ↗</a></div></div></article>''')
     return '\n'.join(cards)
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--offline',action='store_true'); ap.add_argument('--out',default='_site'); args=ap.parse_args()
-    rows=valid(json.loads((ROOT/'data/articles.json').read_text()))
+    seed=valid(json.loads((ROOT/'data/articles.json').read_text()))
+    rows=seed
     if not args.offline:
+        previous=[]
+        try: previous=valid(json.loads(fetch(PREVIOUS)))
+        except Exception: print('Previous snapshot unavailable; using local seed')
         try:
-            rows=parse_feed(fetch(FEED)); print(f'RSS: {len(rows)} articles')
+            fresh=parse_feed(fetch(FEED)); print(f'RSS: {len(fresh)} articles')
         except Exception as e:
+            fresh=[]
             print(f'::warning::Medium RSS unavailable: {type(e).__name__}; using previous snapshot or seed')
-            try: rows=valid(json.loads(fetch(PREVIOUS)))
-            except Exception: print('Previous snapshot unavailable; using local seed')
+        # Feed records take precedence; retain the full archive for chronological numbering.
+        rows=valid(fresh+previous+seed)
     text=(ROOT/'index.html').read_text(); assert text.count(START)==text.count(END)==1
     a=text.index(START)+len(START); b=text.index(END,a)
     text=text[:a]+'\n'+render(rows)+'\n'+text[b:]
