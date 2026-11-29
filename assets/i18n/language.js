@@ -64,9 +64,6 @@ const dictionary={
   "AI & Tech News Intelligence Agent. 기술 뉴스의 수집과 요약을 넘어 중요한 변화를 판단하고 근거를 제시하는 시스템을 구상하고 있습니다.": "AI & Tech News Intelligence Agent. Exploring a system that goes beyond news collection and summarization to identify significant developments and explain why they matter.",
   "기술의 가능성과": "The potential of technology.",
   "시스템의 책임.": "The responsibility of systems.",
-  "AI가 실제로 사용되는 과정에서 생기는 제약과 실패 가능성을 설계와 검증으로 다루고자 합니다.": "I aim to address the constraints and potential failures of real-world AI through system design and validation.",
-  "좋은 AI 시스템은 모델 선택만으로 완성되지 않습니다. 데이터의 품질, 평가 기준, 사용자 경험, 운영 안정성까지 함께 고려해야 합니다.": "A good AI system requires more than model selection. Data quality, evaluation criteria, user experience, and operational reliability all matter.",
-  "비즈니스 문제를 기술 과제로 구체화하고, 팀이 유지·개선할 수 있는 구조를 만드는 엔지니어로 성장하고자 합니다.": "My goal is to turn business problems into concrete engineering tasks and build systems that teams can maintain and improve.",
   "국민대학교 경영대학원": "Kookmin University, Graduate School of Business Administration",
   "AI빅데이터 석사 · 2023.03–2025.02": "Master's in AI & Big Data · Mar 2023–Feb 2025",
   "회계학 학사 · 2014.08–2022.01": "Bachelor's in Accounting · Aug 2014–Jan 2022",
@@ -247,7 +244,10 @@ const dictionary={
   "기술 역량": "Technical Skills",
   "기술 블로그 및 실험": "Lab & Writing",
   "소개": "About Me",
-  "AI를 탐구하며 발견한 것들, 기술에 대한 생각과 실험의 기록.": "Discoveries from exploring AI, reflections on technology, and notes from experiments."
+  "AI를 탐구하며 발견한 것들, 기술에 대한 생각과 실험의 기록.": "Discoveries from exploring AI, reflections on technology, and notes from experiments.",
+  "AI Engineer로서 관심을 두는 것은 새로운 기술을 도입하는 것 자체보다 실제 문제에 적합한 시스템을 만드는 일입니다. 회계학과 AI빅데이터를 공부하며 쌓은 비즈니스와 데이터에 대한 이해를 바탕으로, 업무의 맥락을 파악하고 해결해야 할 문제와 성공 기준을 먼저 정의합니다.": "As an AI engineer, I am more interested in building systems that fit real problems than in adopting new technology for its own sake. Drawing on my background in accounting and AI and big data, I start by understanding the business context, defining the problem, and establishing success criteria.",
+  "모든 문제에 LLM이 필요한 것은 아니라고 생각합니다. 규칙 기반 로직으로 해결할 수 있는 영역과 모델의 추론이 필요한 영역을 구분하고, 데이터 품질과 정확도뿐 아니라 응답 속도, 비용, 유지보수성까지 고려해 기술을 선택합니다.": "I do not believe every problem requires an LLM. I distinguish tasks that can be handled by rule-based logic from those that require model inference, and choose technologies by considering data quality, accuracy, latency, cost, and maintainability.",
+  "설계에 대한 판단은 실험과 평가를 통해 검증해야 합니다. 실제 사용 환경에서 발생하는 오류의 원인을 분석하고, 평가 결과를 바탕으로 시스템을 개선하는 과정을 중요하게 생각합니다. 궁극적으로 팀이 신뢰하고 지속적으로 발전시킬 수 있는 AI 시스템을 만드는 엔지니어를 지향합니다.": "I believe design decisions should be validated through experiments and evaluation. I value understanding the causes of failures in real-world use and improving systems based on the results. Ultimately, I aim to build AI systems that teams can trust and continue to improve."
 };
 const key="portfolio-language";
 const root=document.documentElement;
