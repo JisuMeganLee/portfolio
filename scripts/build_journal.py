@@ -1,4 +1,4 @@
-"""Generate static article cards. Only Python standard library required."""
+"""Generate a static editorial article index. Only Python standard library required."""
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import urlsplit, urlunsplit
@@ -57,15 +57,15 @@ def parse_feed(data):
         rows.append(dict(title=title,url=link,date=date,summary=summary,tags=[plain(c.text) for c in item.findall('category')]))
     return valid(rows)
 def render(rows):
-    cards=[]
+    entries=[]
     # Display the most recent six articles in chronological order.
     visible = rows[:6]
     first_number = len(rows) - len(visible) + 1
     for number,a in enumerate(reversed(visible), first_number):
-        tags=''.join(f'<span class="tag">{escape(t)}</span>' for t in a['tags'])
         date=a['date'].replace('-','.') or 'Medium'
-        cards.append(f'''<article class="journal-card"><div class="journal-cover" aria-hidden="true"><span>ENGINEERING JOURNAL / {number:02d}</span><strong>Build. Experiment. Learn.</strong></div><div class="journal-body"><div class="journal-meta">TECHNICAL WRITING · {escape(date)}</div><h4>{escape(a['title'])}</h4><p>{escape(a['summary'])}</p><div class="tags">{tags}</div><div class="journal-footer"><span>Medium</span><a class="journal-link" href="{escape(a['url'],quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="Read article: {escape(a['title'],quote=True)}">Read article ↗</a></div></div></article>''')
-    return '\n'.join(cards)
+        date_html=(f'<time class="journal-entry-date" datetime="{escape(a["date"],quote=True)}">{escape(date)}</time>' if a['date'] else '<span class="journal-entry-date">Medium</span>')
+        entries.append(f'''<article class="journal-entry"><a class="journal-entry-link" href="{escape(a['url'],quote=True)}" target="_blank" rel="noopener noreferrer"><span class="journal-entry-number">{number:02d}</span><div class="journal-entry-content">{date_html}<h4 class="journal-entry-title">{escape(a['title'])}</h4></div><span class="journal-entry-arrow" aria-hidden="true">↗</span></a></article>''')
+    return '\n'.join(entries)
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--offline',action='store_true'); ap.add_argument('--out',default='_site'); args=ap.parse_args()
     seed=valid(json.loads((ROOT/'data/articles.json').read_text()))

@@ -2,12 +2,19 @@
   {
     "title": "Beyond the Model: My Journey as an AI Engineer",
     "url": "https://medium.com/@meganlee91/beyond-the-model-my-journey-as-an-ai-engineer-80024a0e3831",
-    "date": "2026-11",
+    "date": "2026-11-25",
     "summary": "신뢰할 수 있는 AI 시스템의 설계와 평가, 기술 실험, 연구 및 지속적인 학습에 관한 엔지니어링 기록을 시작합니다.",
     "tags": [
       "AI Engineering",
       "Machine Learning",
       "Technology"
     ]
+  },
+  {
+    "title": "Not Every AI Agent Decision Needs an LLM",
+    "url": "https://medium.com/@meganlee91/not-every-ai-agent-decision-needs-an-llm-8b9d1d35b2c8",
+    "date": "2026-11-29",
+    "summary": "",
+    "tags": []
   }
 ]
