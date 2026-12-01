@@ -148,6 +148,9 @@
 #about .about-personal{grid-column:1/-1;padding-bottom:28px;border-bottom:1px solid var(--line)}
 #about .about-personal p{max-width:85ch}
 @media(max-width:700px){#about .about-personal{padding-bottom:22px}}
+
+/* Accessible resume and CV downloads */
+.resume-menu{position:relative;z-index:5;max-width:100%}.resume-menu summary{cursor:pointer;list-style:none;user-select:none}.resume-menu summary::-webkit-details-marker{display:none}.resume-menu[open] summary{border-color:var(--accent-text);color:var(--accent-text)}.resume-options{position:absolute;top:calc(100% + 8px);left:0;width:274px;max-width:calc(100vw - 32px);padding:5px;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 25px #0002}.resume-option{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;color:var(--ink);border-radius:6px;text-decoration:none;font-size:14px}.resume-option b,.resume-option small{display:block}.resume-option small{font-size:11px;font-weight:400;color:var(--muted);margin-top:3px}.resume-option:hover,.resume-option:focus-visible{background:var(--tint);color:var(--accent-text)}.resume-option>span:last-child{color:var(--accent-text)}html[lang="en"] .resume-en{order:-2}html[lang="en"] .resume-cv{order:-1}@media(max-width:520px){.resume-options{position:static;margin-top:8px}.resume-menu[open]{flex-basis:100%}}
 </style><link rel="stylesheet" href="assets/i18n/language.css"><script defer src="assets/i18n/language.js"></script></head>
 <body><a class="skip" href="#main">본문 바로가기</a><header><div class="nav"><a class="brand" href="#home">JISU<span>.LEE</span></a><button class="menu" aria-expanded="false" aria-controls="navlinks">메뉴</button><nav id="navlinks" aria-label="주 메뉴"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#toolkit">Toolkit</a><a href="#lab">Lab & Writing</a><a href="#about">About</a><a href="#contact">Contact</a></nav><div class="lang-switch" role="group" aria-label="언어 선택" hidden><button type="button" data-lang="ko" aria-pressed="true" lang="ko">KO</button><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button></div></div></header>
 <main id="main"><div class="wrap"><div class="hero" id="home">
@@ -159,7 +162,7 @@
     <div class="focus-tags" aria-label="전문 분야"><span class="tag">Agentic AI</span><span class="tag">RAG Engineering</span><span class="tag">Enterprise AI</span><span class="tag">AI Evaluation</span></div>
     <div class="actions">
       <a class="btn primary" href="#work">프로젝트 보기 <span aria-hidden="true">↘</span></a>
-      <a class="btn" href="assets/resume/Jisu_Lee_Resume.pdf" download>Download Resume <span aria-hidden="true">↓</span></a>
+      <details class="resume-menu" id="resume-menu"><summary class="btn">이력서 다운로드 <span aria-hidden="true">⌄</span></summary><div class="resume-options"><a class="resume-option resume-ko" href="assets/resume/Jisu_Lee_Resume_KO.pdf" download><span><b>국문 이력서</b><small>한국어 · PDF · 2페이지</small></span><span aria-hidden="true">↓</span></a><a class="resume-option resume-en" href="assets/resume/Jisu_Lee_Resume_EN.pdf" download><span><b>English Resume</b><small>English · PDF · 2 pages</small></span><span aria-hidden="true">↓</span></a><a class="resume-option resume-cv" href="assets/resume/Jisu_Lee_CV_EN.pdf" download><span><b>English CV</b><small>English · PDF · 3 pages</small></span><span aria-hidden="true">↓</span></a></div></details>
     </div>
     <div class="hero-secondary"><a href="#experience">경력 보기 <span aria-hidden="true">↗</span></a><a href="#lab">Engineering Journal <span aria-hidden="true">↗</span></a></div>
   </div>
@@ -392,4 +395,4 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
   resize();toggle.hidden=false;syncButton();sync();
 })();
 </script>
-</body></html>
+<script>(()=>{const menu=document.getElementById("resume-menu");if(!menu)return;document.addEventListener("click",e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});menu.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.open){menu.open=false;menu.querySelector("summary").focus();}});menu.querySelectorAll("a[download]").forEach(a=>a.addEventListener("click",()=>{menu.open=false;}));})();</script></body></html>

@@ -263,7 +263,10 @@ const dictionary={
   "질의 처리 및 답변 생성": "Query processing and answer generation",
   "텍스트 답변": "Text answer",
   "텍스트·음성 입출력을 지원하는 서비스의 개념적 처리 흐름입니다.": "Conceptual flow of the service supporting text and voice input and output.",
-  "서비스 API · 실시간 응답 · 음성 인터랙션 · 제품 통합": "Service APIs · real-time responses · voice interaction · product integration"
+  "서비스 API · 실시간 응답 · 음성 인터랙션 · 제품 통합": "Service APIs · real-time responses · voice interaction · product integration",
+  "이력서 다운로드": "Download Resume / CV",
+  "국문 이력서": "Korean Resume",
+  "한국어 · PDF · 2페이지": "Korean · PDF · 2 pages"
 };
 const key="portfolio-language";
 const root=document.documentElement;
